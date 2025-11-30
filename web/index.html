@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BugBattle — AI Chat (full)</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Prism for code highlighting -->
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">BUGBATTLE</div>
+      <div class="controls">
+        <button id="themeToggle" class="small">Toggle Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <div class="hero-content container">
+        <h1>BUGBATTLE ARENA</h1>
+        <p class="subtitle">Multi-agent debugging & code repair — local, fast, private</p>
+        <div class="hero-cta">
+          <button id="openChatBtn" class="btn primary">Chat with AI</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULLSCREEN Chat modal -->
+  <div id="chatModal" class="chat-modal hidden" role="dialog" aria-modal="true" aria-label="AI chat window">
+    <div class="chat-panel">
+      <div class="chat-topbar">
+        <div class="left">
+          <div class="chat-title">BugBattle AI</div>
+          <div class="agent-tabs">
+            <button data-agent="fixer" class="agent-btn active">🔧 Fixer</button>
+            <button data-agent="critic" class="agent-btn">🧠 Critic</button>
+            <button data-agent="tester" class="agent-btn">🧪 Tester</button>
+          </div>
+        </div>
+        <div class="chat-actions">
+          <button id="closeChatBtn" class="icon">✕</button>
+        </div>
+      </div>
+
+      <div id="chatBody" class="chat-body">
+        <div id="chatLog" class="chat-log"></div>
+      </div>
+
+      <div class="chat-composer">
+        <textarea id="chatInput" placeholder="Ask me to debug or fix code..." rows="2"></textarea>
+        <div class="composer-controls">
+          <button id="sendBtn" class="btn primary small">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prism + small script for copy -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

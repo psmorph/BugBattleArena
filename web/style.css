@@ -1,0 +1,61 @@
+:root{
+  --bg:#05060a; --muted:#a8b3c0; --accent:#7c3aed; --panel:#071426; --glass: rgba(255,255,255,0.03);
+  --ai-grad1:#5B21B6; --ai-grad2:#8B5CF6; --user-grad1:#6366F1; --user-grad2:#3B82F6;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;color:#e6eef6;background:var(--bg)}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;background:linear-gradient(180deg,rgba(0,0,0,0.5),transparent)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:800;letter-spacing:2px;color:#fff}
+.small{padding:6px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+/* hero */
+.hero{height:88vh;background-image:url('/mnt/data/3597c6de-2b1a-475c-8770-1eae67297deb.png');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-overlay{width:100%;height:100%;background:linear-gradient(180deg, rgba(2,6,23,0.35), rgba(2,6,23,0.6));display:flex;align-items:center;justify-content:center}
+.hero-content{text-align:center;color:#fff;padding:20px}
+.hero-content h1{font-size:48px;margin:0 0 10px;letter-spacing:2px;text-shadow:0 8px 40px rgba(0,0,0,0.6)}
+.subtitle{font-size:18px;margin-bottom:26px;color:var(--muted)}
+.btn{display:inline-block;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,var(--user-grad1),var(--user-grad2));color:#fff;}
+
+/* FULLSCREEN CHAT modal */
+.chat-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6)}
+.chat-modal.hidden{display:none}
+.chat-panel{width:94%;max-width:1100px;height:86vh;background:linear-gradient(180deg,#071426,#041025);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 90px rgba(2,6,23,0.7)}
+.chat-topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--glass);background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent)}
+.chat-title{font-weight:700}
+.agent-tabs{display:inline-flex;gap:8px;margin-left:16px}
+.agent-btn{background:transparent;border:0;color:var(--muted);padding:8px 10px;border-radius:8px;cursor:pointer}
+.agent-btn.active{background:linear-gradient(90deg,#241235,#3a1e4e);color:#fff;}
+
+/* body with nice scroll area */
+.chat-body{flex:1;overflow:auto;padding:18px 20px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent)}
+.chat-log{display:flex;flex-direction:column;gap:12px;max-width:100%}
+
+/* messages */
+.msg{max-width:84%;padding:12px 14px;border-radius:10px;white-space:pre-wrap;line-height:1.45}
+.msg.user{margin-left:auto;background:linear-gradient(90deg,var(--user-grad1),var(--user-grad2));color:#fff}
+.msg.ai{margin-right:auto;background:linear-gradient(90deg,var(--ai-grad1),var(--ai-grad2));color:#fff}
+
+/* code block */
+pre.code-block{background:#0b1220;color:#e6f2ff;padding:12px;border-radius:8px;overflow:auto;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;font-size:13px;line-height:1.5;border:1px solid rgba(255,255,255,0.03)}
+.code-toolbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+.copy-btn{background:#8B5CF6;border:0;color:#fff;padding:6px 8px;border-radius:6px;cursor:pointer;font-weight:600}
+
+/* composer area */
+.chat-composer{display:flex;gap:12px;padding:12px;border-top:1px solid var(--glass);align-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+.chat-composer textarea{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:#031523;color:#fff;resize:vertical;min-height:56px}
+.composer-controls{display:flex;gap:8px;align-items:center}
+
+/* typing animation */
+.typing-dots{display:inline-block;margin-left:10px}
+.typing-dots span{display:inline-block;width:6px;height:6px;background:#fff;border-radius:50%;opacity:0.2;margin:0 3px;animation:blink 1s infinite}
+.typing-dots span:nth-child(1){animation-delay:0s} .typing-dots span:nth-child(2){animation-delay:.15s} .typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%{opacity:0.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}100%{opacity:0.2;transform:translateY(0)}}
+
+/* responsive */
+@media (max-width:800px){
+  .chat-panel{width:96%;height:94vh;border-radius:8px}
+  .hero-content h1{font-size:34px}
+}
